@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: russian-center-free
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: TEACHER_CODE
+        generateValue: true
+      - key: ADMIN_CODE
+        generateValue: true
